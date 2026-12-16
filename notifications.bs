@@ -163,9 +163,9 @@ important information through, e.g., loss of color or clipped corners.
 <hr>
 
 <div algorithm>
-<p>To <dfn>create a notification with a settings object</dfn>, given a string <var>title</var>,
-{{NotificationOptions}} <a for=/>dictionary</a> <var>options</var>, and
-<a for=/>environment settings object</a> <var>settings</var>:
+<p>To <dfn>create a notification with a settings object</dfn>, given <var>title</var> (a string),
+<var>options</var> (a {{NotificationOptions}} <a for=/>dictionary</a>), and
+<var>settings</var> (an <a for=/>environment settings object</a>):
 
 <ol>
  <li><p>Let <var>origin</var> be <var>settings</var>'s
@@ -184,10 +184,10 @@ important information through, e.g., loss of color or clipped corners.
 </div>
 
 <div algorithm>
-<p>To <dfn export>create a notification</dfn>, given a string <var>title</var>,
-{{NotificationOptions}} <a for=/>dictionary</a> <var>options</var>, an <a for=/>origin</a>
-<var>origin</var>, a <a for=/>URL</a> <var>baseURL</var>, and an {{EpochTimeStamp}}
-<var>fallbackTimestamp</var>:
+<p>To <dfn export>create a notification</dfn>, given <var>title</var> (a string),
+<var>options</var> (a {{NotificationOptions}} <a for=/>dictionary</a>), <var>origin</var> (an
+<a for=/>origin</a>), <var>baseURL</var> (a <a for=/>URL</a>), and <var>fallbackTimestamp</var> (an
+{{EpochTimeStamp}}):
 
 <ol>
  <li><p>Let <var>notification</var> be a new <a for=/>notification</a>.
@@ -310,8 +310,8 @@ removed from the <a>list of notifications</a>.
 [[!Permissions]]
 
 <div algorithm>
-<p>To <dfn>get the notifications permission state</dfn>, given an
-<a for=/>environment settings object</a> <var>settings</var>:
+<p>To <dfn>get the notifications permission state</dfn>, given <var>settings</var> (an
+<a for=/>environment settings object</a>):
 
 <ol>
  <li><p>Let <var>permissionState</var> be the result of <a>getting the current permission state</a>
@@ -367,26 +367,26 @@ interpreted as a language tag. Validity or well-formedness are not enforced. [[!
 <h3 id=resources>Resources</h3>
 
 <div algorithm>
-<p>The <dfn>fetch steps</dfn>, given a <a for=/>notification</a> <var>notification</var> and null or
-an <a for=/>environment settings object</a> <var>settings</var>, are:
+<p>The <dfn>fetch steps</dfn>, given <var>notification</var> (a <a for=/>notification</a>) and
+<var>settings</var> (null or an <a for=/>environment settings object</a>), are:
 
 <ol>
  <li><p>If the notification platform supports images and <var>notification</var>'s
  <a for=notification>image URL</a> is set, then <a>fetch a notification resource</a> given
  <var>notification</var>, <var>notification</var>'s <a for=notification>image URL</a>,
- <var>settings</var>, and the following step given a resource <var>resource</var>: set
+ <var>settings</var>, and the following step given <var>resource</var> (a resource): set
  <var>notification</var>'s <a for=notification>image resource</a> to <var>resource</var>.
 
  <li><p>If the notification platform supports icons and <var>notification</var>'s
  <a for=notification>icon URL</a> is set, then <a>fetch a notification resource</a> given
  <var>notification</var>, <var>notification</var>'s <a for=notification>icon URL</a>,
- <var>settings</var>, and the following step given a resource <var>resource</var>: set
+ <var>settings</var>, and the following step given <var>resource</var> (a resource): set
  <var>notification</var>'s <a for=notification>icon resource</a> to <var>resource</var>.
 
  <li><p>If the notification platform supports badges and <var>notification</var>'s
  <a for=notification>badge URL</a> is set, then <a>fetch a notification resource</a> given
  <var>notification</var>, <var>notification</var>'s <a for=notification>badge URL</a>,
- <var>settings</var>, and the following step given a resource <var>resource</var>: set
+ <var>settings</var>, and the following step given <var>resource</var> (a resource): set
  <var>notification</var>'s <a for=notification>badge resource</a> to <var>resource</var>.
 
  <li><p>If the notification platform supports actions and action icons, then
@@ -394,16 +394,16 @@ an <a for=/>environment settings object</a> <var>settings</var>, are:
  <a for=notification>actions</a>: if <var>action</var>'s <a for="notification action">icon URL</a>
  is non-null, then <a>fetch a notification resource</a> given <var>notification</var>,
  <var>action</var>'s <a for="notification action">icon URL</a>, <var>settings</var>, and the
- following step given a resource <var>resource</var>: set <var>action</var>'s
+ following step given <var>resource</var> (a resource): set <var>action</var>'s
  <a for="notification action">icon resource</a> to <var>resource</var>.
 </ol>
 </div>
 
 <div algorithm>
-<p>To <dfn>fetch a notification resource</dfn>, given a <a for=/>notification</a>
-<var>notification</var>, a <a for=/>URL</a> <var>url</var>, null or an
-<a for=/>environment settings object</a> <var>settings</var>, and an algorithm
-<var>processResource</var> that takes a resource:
+<p>To <dfn>fetch a notification resource</dfn>, given <var>notification</var> (a
+<a for=/>notification</a>), <var>url</var> (a <a for=/>URL</a>), <var>settings</var> (null or an
+<a for=/>environment settings object</a>), and <var>processResource</var> (an algorithm that takes
+a resource):
 
 <ol>
  <li><p>Let <var>request</var> be a new <a for=/>request</a> whose <a for=request>URL</a> is
@@ -424,9 +424,9 @@ an <a for=/>environment settings object</a> <var>settings</var>, are:
 
  <li>
   <p><a for=/>Fetch</a> <var>request</var> with <a for=fetch><i>useParallelQueue</i></a> set to true
-  and <a for=fetch><i>processResponseConsumeBody</i></a> set to the following steps given a
-  <a for=/>response</a> <var ignore>response</var> and null, failure, or a
-  <a for=/>byte sequence</a> <var>bytes</var>:
+  and <a for=fetch><i>processResponseConsumeBody</i></a> set to the following steps given
+  <var ignore>response</var> (a <a for=/>response</a>) and <var>bytes</var> (null, failure, or a
+  <a for=/>byte sequence</a>):
 
   <ol>
    <li><p>If <var>bytes</var> is null or failure, then return.
@@ -448,9 +448,9 @@ an <a for=/>environment settings object</a> <var>settings</var>, are:
 <h3 id=showing-a-notification>Showing a notification</h3>
 
 <div algorithm>
-<p>The <dfn export>notification show steps</dfn>, given a <a for=/>notification</a>
-<var>notification</var> and null or an <a for=/>environment settings object</a> <var>settings</var>,
-are:
+<p>The <dfn export>notification show steps</dfn>, given <var>notification</var> (a
+<a for=/>notification</a>) and <var>settings</var> (null or an
+<a for=/>environment settings object</a>), are:
 <!-- These steps are invoked from "in parallel" steps -->
 
 <ol>
@@ -517,7 +517,7 @@ are:
 <h3 id=activating-a-notification>Activating a notification</h3>
 
 <div algorithm="activate steps">
-<p>When a <a for=/>notification</a> <var>notification</var>, or one of its
+<p>When <var>notification</var> (a <a for=/>notification</a>), or one of its
 <a for=notification>actions</a>, is activated by the end user, assuming the underlying notification
 platform supports activation, the user agent must (unless otherwise specified) run these steps:
 
@@ -598,7 +598,7 @@ platform supports activation, the user agent must (unless otherwise specified) r
 the end user, the <a>close steps</a> for it must be run.
 
 <div algorithm>
-<p>The <dfn>close steps</dfn> for a given <a for=/>notification</a> <var>notification</var> are:
+<p>The <dfn>close steps</dfn> for <var>notification</var> (a <a for=/>notification</a>) are:
 
 <ol>
  <li><p>If the <a>list of notifications</a> does not <a for=list>contain</a>
@@ -611,7 +611,7 @@ the end user, the <a>close steps</a> for it must be run.
 </div>
 
 <div algorithm>
-<p>To <dfn>handle close events</dfn> given a <a for=/>notification</a> <var>notification</var>:
+<p>To <dfn>handle close events</dfn> given <var>notification</var> (a <a for=/>notification</a>):
 
 <ol>
  <li><p>If <var>notification</var> is a <a>persistent notification</a> and <var>notification</var>
@@ -1197,9 +1197,9 @@ the same underlying <a for=/>notification</a> of {{Notification}} objects alread
 <hr>
 
 <div algorithm>
-<p>To <dfn>fire a service worker notification event</dfn> named <var>name</var> given a
-<a for=/>notification</a> <var>notification</var>, and an optional string <var>action</var> (default
-the empty string): run <a>Fire Functional Event</a> given <var>name</var>, {{NotificationEvent}},
+<p>To <dfn>fire a service worker notification event</dfn> named <var>name</var> given
+<var>notification</var> (a <a for=/>notification</a>), and <var>action</var> (a string) with default
+the empty string: run <a>Fire Functional Event</a> given <var>name</var>, {{NotificationEvent}},
 <var>notification</var>'s <a for=notification>service worker registration</a>, and the following
 initialization:
 
