@@ -997,7 +997,7 @@ self.addEventListener('notificationclick', function(event) {
   if (event.action === 'archive') {
     silentlyArchiveEmail();
   } else {
-    clients.openWindow("/inbox");
+    event.waitUntil(clients.openWindow("/inbox"));
   }
 }, false);</pre>
 
