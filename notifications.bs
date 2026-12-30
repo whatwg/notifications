@@ -35,7 +35,7 @@ IDL, Service Workers, and URL Standards.
 
 <h2 id=notifications>Notifications</h2>
 
-<p>A <dfn id=concept-notification>notification</dfn> is an abstract
+<p>A <dfn export id=concept-notification>notification</dfn> is an abstract
 representation of something that happened, such as the delivery of a message.
 
 <p>A <a for=/>notification</a> has an associated
